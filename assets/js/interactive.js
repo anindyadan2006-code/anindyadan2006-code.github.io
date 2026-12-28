@@ -97,7 +97,7 @@
     goals: () =>
       `2027 Roadmap:\n  → Expand learning-cpp with classes, inheritance & polymorphism\n  → Build weekly LeetCode streak & move DSA practice into C++\n  → Keep committing cleanly from d:\\Workspace`,
     contact: () =>
-      `Email    : anindyadan2006@gmail.com\nGitHub   : https://github.com/anindyadan2006-code\nLinkedIn : https://www.linkedin.com/in/anindya-dan-ab7949312/`
+      `Email    : anindyadan2006@gmail.com\nGitHub   : https://github.com/anindyadan2006-code\nLinkedIn : https://www.linkedin.com/in/anindya-dan/`
   };
 
   function runTerminalCmd(raw) {
