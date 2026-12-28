@@ -1,0 +1,521 @@
+/* =====================================================================
+   12-Cursor Full-Page Self-Building Website Animation (Figma-Style Crew)
+   12 named cursors swarm across ALL 10 sections, dragging & snapping
+   every element into place with selection boxes, ripples & live progress
+   ===================================================================== */
+
+/* Blueprint grid overlay visible only during active build */
+#sb-grid-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9985;
+  pointer-events: none;
+  opacity: 0;
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.075) 1px, transparent 1px);
+  background-size: 40px 40px;
+  transition: opacity 0.5s ease;
+}
+
+body.sb-building #sb-grid-overlay {
+  opacity: 1;
+}
+
+/* Monochrome wireframe phase before CSS cursor injects color tokens */
+body.sb-building.sb-stage-skeleton main {
+  filter: grayscale(0.84) brightness(0.80);
+  transition: filter 0.35s ease;
+}
+
+body.sb-building.sb-stage-themed main {
+  filter: grayscale(0) brightness(1);
+  transition: filter 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Every buildable block starts offset & hidden ONLY while .sb-building is active */
+body.sb-building [data-sb] {
+  opacity: 0 !important;
+  transform: translate(var(--sb-ox, 0px), var(--sb-oy, 26px)) scale(0.955) !important;
+  transition:
+    opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+body.sb-building [data-sb].sb-in {
+  opacity: 1 !important;
+  transform: translate(0, 0) scale(1) !important;
+}
+
+body.sb-building header#header {
+  opacity: 0;
+  transform: translateY(-90%);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+body.sb-building.sb-header-in header#header {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered nav links */
+body.sb-building #navmenu ul li {
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+body.sb-building.sb-nav-in #navmenu ul li {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+body.sb-building.sb-nav-in #navmenu ul li:nth-child(1) { transition-delay: 0.015s; }
+body.sb-building.sb-nav-in #navmenu ul li:nth-child(2) { transition-delay: 0.035s; }
+body.sb-building.sb-nav-in #navmenu ul li:nth-child(3) { transition-delay: 0.055s; }
+body.sb-building.sb-nav-in #navmenu ul li:nth-child(4) { transition-delay: 0.075s; }
+body.sb-building.sb-nav-in #navmenu ul li:nth-child(5) { transition-delay: 0.095s; }
+body.sb-building.sb-nav-in #navmenu ul li:nth-child(6) { transition-delay: 0.115s; }
+body.sb-building.sb-nav-in #navmenu ul li:nth-child(7) { transition-delay: 0.135s; }
+
+body.sb-building.sb-nav-in #navmenu ul li:nth-child(2) {
+  transition-delay: 0.07s;
+}
+
+body.sb-building.sb-nav-in #navmenu ul li:nth-child(3) {
+  transition-delay: 0.11s;
+}
+
+body.sb-building.sb-nav-in #navmenu ul li:nth-child(4) {
+  transition-delay: 0.15s;
+}
+
+body.sb-building.sb-nav-in #navmenu ul li:nth-child(5) {
+  transition-delay: 0.19s;
+}
+
+body.sb-building.sb-nav-in #navmenu ul li:nth-child(6) {
+  transition-delay: 0.23s;
+}
+
+body.sb-building.sb-nav-in #navmenu ul li:nth-child(7) {
+  transition-delay: 0.27s;
+}
+
+/* Multiplayer Cursor Stage */
+#sb-cursors-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 10035;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sb-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  transform: translate(-140px, -140px);
+  opacity: 0;
+  display: inline-flex;
+  align-items: flex-start;
+  pointer-events: none;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.45));
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.18s ease;
+}
+
+.sb-cursor.visible {
+  opacity: 1;
+}
+
+.sb-cursor.clicking svg {
+  transform: scale(0.8);
+}
+
+.sb-cursor svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+  transition: transform 0.12s ease;
+}
+
+.sb-cursor-tag {
+  margin-left: 3px;
+  margin-top: 13px;
+  padding: 1.5px 7px;
+  border-radius: 999px;
+  border-top-left-radius: 3px;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: #06121f;
+  background: var(--c, #38bdf8);
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.34);
+}
+
+/* Soft trailing dot left behind while cursors swoop */
+.sb-trail-dot {
+  position: fixed;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--c, #38bdf8);
+  pointer-events: none;
+  z-index: 10028;
+  opacity: 0.55;
+  transform: translate(-50%, -50%);
+  animation: sbTrailFade 0.28s ease-out forwards;
+}
+
+@keyframes sbTrailFade {
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+}
+
+/* Click ripple emitted when a cursor places an element */
+.sb-click-ripple {
+  position: fixed;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--c, #38bdf8);
+  pointer-events: none;
+  z-index: 10030;
+  transform: translate(-50%, -50%) scale(0.35);
+  opacity: 0.95;
+  animation: sbRipple 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes sbRipple {
+  0% {
+    transform: translate(-50%, -50%) scale(0.35);
+    opacity: 0.95;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(4.0);
+    opacity: 0;
+  }
+}
+
+/* Figma-style Selection Box with corner handles + pixel size badge */
+.sb-sel-box {
+  position: fixed;
+  z-index: 9996;
+  pointer-events: none;
+  border: 1.5px solid var(--c, #38bdf8);
+  background: color-mix(in srgb, var(--c, #38bdf8) 5%, transparent);
+  border-radius: 6px;
+  box-shadow: 0 0 18px color-mix(in srgb, var(--c, #38bdf8) 24%, transparent);
+  animation: sbSelFade 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.sb-sel-box .handle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #f8fafc;
+  border: 1.5px solid var(--c, #38bdf8);
+  border-radius: 1.5px;
+}
+
+.sb-sel-box .handle.tl {
+  left: -3.5px;
+  top: -3.5px;
+}
+
+.sb-sel-box .handle.tr {
+  right: -3.5px;
+  top: -3.5px;
+}
+
+.sb-sel-box .handle.bl {
+  left: -3.5px;
+  bottom: -3.5px;
+}
+
+.sb-sel-box .handle.br {
+  right: -3.5px;
+  bottom: -3.5px;
+}
+
+.sb-sel-dim {
+  position: absolute;
+  left: 50%;
+  bottom: -19px;
+  transform: translateX(-50%);
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--c, #38bdf8);
+  color: #06121f;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 9.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+@keyframes sbSelFade {
+  0% {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+
+  18% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  72% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+/* Floating Live 12-Cursor Crew HUD (bottom-left) */
+#sb-hud {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 10040;
+  width: 356px;
+  max-width: calc(100vw - 40px);
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(8, 13, 26, 0.94);
+  border: 1px solid rgba(56, 189, 248, 0.38);
+  box-shadow: 0 22px 58px rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  font-family: "JetBrains Mono", Consolas, monospace;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+#sb-hud.sb-hud-hidden {
+  opacity: 0;
+  transform: translateY(18px) scale(0.96);
+  pointer-events: none;
+}
+
+.sb-hud-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 14px;
+  background: rgba(15, 23, 42, 0.96);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  font-size: 11px;
+  color: #e2e8f0;
+}
+
+.sb-hud-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+}
+
+.sb-hud-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 10px #38bdf8;
+  animation: sbHudPulse 0.8s infinite alternate;
+}
+
+.sb-hud-dot.done {
+  background: #34d399;
+  box-shadow: 0 0 10px #34d399;
+  animation: none;
+}
+
+@keyframes sbHudPulse {
+  from {
+    opacity: 0.45;
+    transform: scale(0.88);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.14);
+  }
+}
+
+.sb-skip-btn {
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  background: rgba(148, 163, 184, 0.08);
+  color: #e2e8f0;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sb-skip-btn:hover {
+  border-color: #38bdf8;
+  color: #38bdf8;
+}
+
+.sb-hud-crew {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px 6px;
+}
+
+.sb-avatars {
+  display: flex;
+  align-items: center;
+}
+
+.sb-avatars span {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #080d1a;
+  margin-left: -6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8.5px;
+  font-weight: 800;
+  color: #06121f;
+}
+
+.sb-avatars span:first-child {
+  margin-left: 0;
+}
+
+.sb-avatars span.sb-more {
+  background: #1e293b;
+  color: #e2e8f0;
+  font-size: 8.5px;
+}
+
+.sb-hud-step {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #38bdf8;
+  white-space: nowrap;
+}
+
+.sb-hud-action {
+  padding: 0 14px 10px;
+  font-size: 11px;
+  color: #94a3b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sb-hud-progress {
+  height: 3px;
+  background: rgba(148, 163, 184, 0.14);
+}
+
+.sb-hud-progress>div {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #38bdf8, #a78bfa, #34d399, #fbbf24, #fb7185, #2dd4bf);
+  transition: width 0.3s ease;
+}
+
+/* Compact Replay Pill shown after build completes */
+#sb-replay-btn {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 10010;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.38);
+  background: rgba(8, 13, 26, 0.92);
+  color: #e2e8f0;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+#sb-replay-btn.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+#sb-replay-btn:hover {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.16);
+  color: #38bdf8;
+  transform: translateY(-2px);
+}
+
+body.sb-has-intro #preloader {
+  display: none !important;
+}
+
+@media (max-width: 576px) {
+  .sb-cursor svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .sb-cursor-tag {
+    font-size: 8.5px;
+    padding: 1px 5px;
+    margin-top: 10px;
+  }
+
+  #sb-hud {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    width: auto;
+    max-width: none;
+  }
+
+  #sb-replay-btn {
+    left: 12px;
+    bottom: 12px;
+    font-size: 11px;
+    padding: 8px 13px;
+  }
+}
+
+@media print,
+(prefers-reduced-motion: reduce) {
+
+  #sb-grid-overlay,
+  #sb-cursors-layer,
+  #sb-hud,
+  #sb-replay-btn {
+    display: none !important;
+  }
+}
