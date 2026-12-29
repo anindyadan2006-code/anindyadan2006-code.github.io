@@ -97,7 +97,7 @@
     goals: () =>
       `2027 Roadmap:\n  → Expand learning-cpp with classes, inheritance & polymorphism\n  → Build weekly LeetCode streak & move DSA practice into C++\n  → Keep committing cleanly from d:\\Workspace`,
     contact: () =>
-      `Email    : anindyadan2006@gmail.com\nGitHub   : https://github.com/anindyadan2006-code\nLinkedIn : https://www.linkedin.com/in/anindya-dan/`
+      `Email    : anindyadan2006@gmail.com\nGitHub   : https://github.com/anindyadan\nLinkedIn : https://www.linkedin.com/in/anindya-dan/`
   };
 
   function runTerminalCmd(raw) {
@@ -210,7 +210,7 @@
       file: "learning-cpp / banking.cpp",
       desc: "Excerpt from Anindya's real menu-driven C++ console banking program (54 lines, public repo).",
       meta: "C++ · Public · g++ banking.cpp -o banking",
-      url: "https://github.com/anindyadan2006-code/learning-cpp",
+      url: "https://github.com/anindyadan/learning-cpp",
       linkText: "Open on GitHub →",
       code: `#include<iostream>
 using namespace std;
@@ -241,7 +241,7 @@ int main(){
       file: "leetcode / 0001-two-sum / two_sum.c",
       desc: "Real open-addressing hash table solution in C with Knuth hashing & linear probing — 2 ms runtime, O(n) time, O(n) space.",
       meta: "C · Public · Runtime: 2 ms · O(n) Time / O(n) Space",
-      url: "https://github.com/anindyadan2006-code/leetcode",
+      url: "https://github.com/anindyadan/leetcode",
       linkText: "Open on GitHub →",
       code: `typedef struct {
     long long key;

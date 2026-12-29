@@ -12,8 +12,8 @@ window.ANINDYA_PROJECTS = {
     status: "Public Repository",
     timeline: "Dec 2026 — Present",
     role: "Author & Developer",
-    repoLabel: "github.com/anindyadan2006-code/learning-cpp",
-    repoUrl: "https://github.com/anindyadan2006-code/learning-cpp",
+    repoLabel: "github.com/anindyadan/learning-cpp",
+    repoUrl: "https://github.com/anindyadan/learning-cpp",
     repoButtonText: "View on GitHub",
     images: [
       { src: "assets/img/portfolio/project-cpp.jpg", alt: "learning-cpp console banking app visual" },
@@ -42,8 +42,8 @@ window.ANINDYA_PROJECTS = {
     status: "Currently Private",
     timeline: "Aug 2026 — Dec 2026",
     role: "Author & Developer",
-    repoLabel: "anindyadan2006-code / c-programming-journey",
-    repoUrl: "https://github.com/anindyadan2006-code",
+    repoLabel: "anindyadan / c-programming-journey",
+    repoUrl: "https://github.com/anindyadan",
     repoButtonText: "Visit GitHub Profile",
     images: [
       { src: "assets/img/portfolio/project-c.jpg", alt: "c-programming-journey repository showcase" },
@@ -72,8 +72,8 @@ window.ANINDYA_PROJECTS = {
     status: "Public Repository",
     timeline: "Dec 2026 — Present",
     role: "Author & Problem Solver",
-    repoLabel: "github.com/anindyadan2006-code/leetcode",
-    repoUrl: "https://github.com/anindyadan2006-code/leetcode",
+    repoLabel: "github.com/anindyadan/leetcode",
+    repoUrl: "https://github.com/anindyadan/leetcode",
     repoButtonText: "View on GitHub",
     images: [
       { src: "assets/img/portfolio/project-dsa.jpg", alt: "LeetCode DSA algorithmic visualization" },
@@ -103,7 +103,7 @@ window.ANINDYA_PROJECTS = {
     timeline: "Aug 2026 — Oct 2026",
     role: "Student Researcher",
     repoLabel: "Coursework Showcase (Sanitized Summary)",
-    repoUrl: "https://github.com/anindyadan2006-code",
+    repoUrl: "https://github.com/anindyadan",
     repoButtonText: "Back to GitHub Profile",
     images: [
       { src: "assets/img/portfolio/project-chem.jpg", alt: "Computational chemistry Python visualization" },

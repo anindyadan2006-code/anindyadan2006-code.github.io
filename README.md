@@ -1,6 +1,6 @@
-﻿# Anindya Dan — Personal Portfolio
+# Anindya Dan — Personal Portfolio
 
-Live site: **https://anindyadan2006-code.github.io/**
+Live site: **https://anindyadan.github.io/**
 
 First-year **B.Tech CSE (AI & ML) '30** student at **SRMIST Kattankulathur, Chennai** — building fundamentals in **C, C++, OOP, and DSA** in public.
 
